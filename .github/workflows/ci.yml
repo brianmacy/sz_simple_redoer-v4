@@ -30,3 +30,18 @@ jobs:
         run: python -m compileall -q .
       - name: Unit tests
         run: python -m pytest -v
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        # CI accepts the Senzing EULA so the image build can install the runtime.
+        run: >-
+          docker build --build-arg SENZING_ACCEPT_EULA=I_ACCEPT_THE_SENZING_EULA
+          -t sz_simple_redoer-v4:ci .
+      - name: "Smoke: the Senzing runtime and the script's imports load"
+        run: >-
+          docker run --rm --entrypoint python3 sz_simple_redoer-v4:ci
+          -c "import orjson, senzing, senzing_core; print('ok')"
