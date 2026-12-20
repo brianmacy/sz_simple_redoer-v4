@@ -44,7 +44,7 @@ LONG_RECORD=300  # Threshold for long-running record warnings (default: 300)
 
 **Build and Run with Docker:**
 ```bash
-docker build -t brian/sz_simple_redoer .
+docker build --build-arg SENZING_ACCEPT_EULA=I_ACCEPT_THE_SENZING_EULA -t brian/sz_simple_redoer .
 docker run --user $UID -it -e SENZING_ENGINE_CONFIGURATION_JSON brian/sz_simple_redoer
 ```
 
@@ -76,7 +76,8 @@ python3 -c "import os, orjson; orjson.loads(os.getenv('SENZING_ENGINE_CONFIGURAT
 - Python 3 with standard libraries
 - `orjson` for JSON processing
 - Senzing SDK v4 beta (`senzing`, `senzing_core` modules)
-- Docker base image: `senzing/senzingsdk-runtime:latest`
+- Docker image: `debian:13-slim` plus the `senzingsdk-runtime` package from the Senzing apt
+  repository (never a Senzing-published image as the base)
 
 ## Development Notes
 
