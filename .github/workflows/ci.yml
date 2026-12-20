@@ -22,8 +22,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+      # The Senzing Python SDK (`senzing`, `senzing_core`) comes from the
+      # senzingsdk-runtime package, not from PyPI.
+      - name: Install Senzing SDK
+        uses: ./.github/actions/install-senzing
+        with:
+          # CI accepts the Senzing EULA to install the packages non-interactively.
+          accept-eula: I_ACCEPT_THE_SENZING_EULA
+      - name: Put the Senzing Python SDK on the path
+        run: echo "PYTHONPATH=/opt/senzing/er/sdk/python" >> "$GITHUB_ENV"
       - name: Install lint and test tools
-        run: pip install ruff==0.17.2 pytest orjson senzing
+        run: pip install ruff==0.17.2 pytest orjson
       - name: Ruff lint
         run: ruff check .
       - name: Compile check (syntax)

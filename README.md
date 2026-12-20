@@ -46,10 +46,13 @@ docker run --user $UID -it -e SENZING_ENGINE_CONFIGURATION_JSON brian/sz_simple_
 
 ## Testing
 ```
-pip install pytest orjson senzing
+pip install pytest orjson
+export PYTHONPATH=/opt/senzing/er/sdk/python
 python -m pytest
 ```
-The unit tests do not need the Senzing native library: `senzing_core` is imported only at startup.
+The Senzing Python SDK (`senzing`, `senzing_core`) comes from the installed
+`senzingsdk-runtime` package, not from PyPI. The unit tests do not load the
+native library: `senzing_core` is imported only at startup.
 
 ## 🔍 Troubleshooting
 
